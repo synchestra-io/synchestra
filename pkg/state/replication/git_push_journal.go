@@ -8,7 +8,9 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -40,15 +42,15 @@ var ErrPendingGitDelivery = errors.New("replication: another Git delivery needs 
 // The operation payload lets a new process finish an interrupted append from
 // serialized state, without relying on process memory.
 type GitCommitReceipt struct {
-	Schema           string          `json:"schema"`
-	OperationID      string          `json:"operation_id"`
-	OperationKind    string          `json:"operation_kind"`
-	OperationPayload json.RawMessage `json:"operation_payload"`
-	CommitSHA        string          `json:"commit_sha,omitempty"`
-	RemoteRef        string          `json:"remote_ref"`
-	ExpectedBase     string          `json:"expected_base,omitempty"`
-	AwaitingPush     bool            `json:"awaiting_push"`
-	Checksum         string          `json:"checksum"`
+	Schema           string            `json:"schema"`
+	OperationID      string            `json:"operation_id"`
+	OperationKind    string            `json:"operation_kind"`
+	OperationPayload jsonv1.RawMessage `json:"operation_payload"`
+	CommitSHA        string            `json:"commit_sha,omitempty"`
+	RemoteRef        string            `json:"remote_ref"`
+	ExpectedBase     string            `json:"expected_base,omitempty"`
+	AwaitingPush     bool              `json:"awaiting_push"`
+	Checksum         string            `json:"checksum"`
 }
 
 // GitPushJournal composes a Journal with durable CAS push evidence per call
@@ -176,7 +178,7 @@ func (j *GitPushJournal) deliverEvent(ctx context.Context, event Event, operatio
 	if err := event.Verify(); err != nil {
 		return GitCommitReceipt{}, err
 	}
-	payload, err := json.Marshal(event)
+	payload, err := jsonv2.Marshal(event, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return GitCommitReceipt{}, fmt.Errorf("replication: encode journal delivery intent: %w", err)
 	}
@@ -207,9 +209,9 @@ func (j *GitPushJournal) deliverEvent(ctx context.Context, event Event, operatio
 // invoked in practice; it exists only to satisfy resumeOperation's uniform
 // dispatch shape.
 func (j *GitPushJournal) ResumeOperation(ctx context.Context, operationID string) (GitCommitReceipt, error) {
-	return j.remote.resumeOperation(ctx, operationID, []string{gitOperationJournalV1, gitOperationReplicaV1, gitOperationFenceV1, gitOperationPromoteV1}, func(operationKind string, payload json.RawMessage) (func() error, func() (bool, error), error) {
+	return j.remote.resumeOperation(ctx, operationID, []string{gitOperationJournalV1, gitOperationReplicaV1, gitOperationFenceV1, gitOperationPromoteV1}, func(operationKind string, payload jsonv1.RawMessage) (func() error, func() (bool, error), error) {
 		var event Event
-		if err := json.Unmarshal(payload, &event); err != nil {
+		if err := jsonv2.Unmarshal(payload, &event, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, nil, fmt.Errorf("replication: decode pending journal event: %w", err)
 		}
 		if err := event.Verify(); err != nil {
@@ -380,13 +382,13 @@ func (j *GitPushJournal) PromoteToActive(ctx context.Context, checkpoint Event, 
 	})
 }
 
-func (d *GitRemoteDurability) runOperation(ctx context.Context, operationID, kind string, payload json.RawMessage, appendFn func() error, verifyFn func() (bool, error)) (GitCommitReceipt, error) {
+func (d *GitRemoteDurability) runOperation(ctx context.Context, operationID, kind string, payload jsonv1.RawMessage, appendFn func() error, verifyFn func() (bool, error)) (GitCommitReceipt, error) {
 	return d.withOperationLock(ctx, func() (GitCommitReceipt, error) {
 		return d.runOperationLocked(ctx, operationID, kind, payload, appendFn, verifyFn)
 	})
 }
 
-func (d *GitRemoteDurability) resumeOperation(ctx context.Context, operationID string, expectedKinds []string, buildAppend func(string, json.RawMessage) (func() error, func() (bool, error), error)) (GitCommitReceipt, error) {
+func (d *GitRemoteDurability) resumeOperation(ctx context.Context, operationID string, expectedKinds []string, buildAppend func(string, jsonv1.RawMessage) (func() error, func() (bool, error), error)) (GitCommitReceipt, error) {
 	return d.withOperationLock(ctx, func() (GitCommitReceipt, error) {
 		receipt, _, err := d.readOperation(ctx, operationID)
 		if err != nil {
@@ -403,7 +405,7 @@ func (d *GitRemoteDurability) resumeOperation(ctx context.Context, operationID s
 	})
 }
 
-func (d *GitRemoteDurability) runOperationLocked(ctx context.Context, operationID, kind string, payload json.RawMessage, appendFn func() error, verifyFn func() (bool, error)) (GitCommitReceipt, error) {
+func (d *GitRemoteDurability) runOperationLocked(ctx context.Context, operationID, kind string, payload jsonv1.RawMessage, appendFn func() error, verifyFn func() (bool, error)) (GitCommitReceipt, error) {
 	receipt, phase, err := d.readOperation(ctx, operationID)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return GitCommitReceipt{}, err
@@ -418,7 +420,7 @@ func (d *GitRemoteDurability) runOperationLocked(ctx context.Context, operationI
 		if baseErr != nil {
 			return GitCommitReceipt{}, baseErr
 		}
-		receipt = GitCommitReceipt{OperationID: operationID, OperationKind: kind, OperationPayload: append(json.RawMessage(nil), payload...), RemoteRef: "refs/heads/" + d.branch, ExpectedBase: expected, AwaitingPush: true}
+		receipt = GitCommitReceipt{OperationID: operationID, OperationKind: kind, OperationPayload: append(jsonv1.RawMessage(nil), payload...), RemoteRef: "refs/heads/" + d.branch, ExpectedBase: expected, AwaitingPush: true}
 		receipt, err = d.activateReceipt(ctx, receipt, "intent")
 		if err != nil {
 			return GitCommitReceipt{}, err
@@ -658,7 +660,7 @@ func (d *GitRemoteDurability) pushLatestCommit(ctx context.Context, kind string,
 	if out, err := d.git(ctx, "rev-parse", local+"^"); err == nil {
 		parent = strings.TrimSpace(string(out))
 	}
-	payload, err := json.Marshal(event)
+	payload, err := jsonv2.Marshal(event, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return GitCommitReceipt{}, fmt.Errorf("replication: encode promotion checkpoint: %w", err)
 	}
@@ -680,7 +682,7 @@ func (d *GitRemoteDurability) fault(stage string) error {
 func sealGitReceipt(receipt GitCommitReceipt) (GitCommitReceipt, error) {
 	receipt.Schema = gitReceiptSchemaV1
 	receipt.Checksum = ""
-	encoded, err := json.Marshal(receipt)
+	encoded, err := jsonv2.Marshal(receipt, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return GitCommitReceipt{}, fmt.Errorf("replication: encode Git receipt checksum: %w", err)
 	}
@@ -701,7 +703,7 @@ func verifyGitReceipt(receipt GitCommitReceipt) error {
 	default:
 		return fmt.Errorf("replication: invalid Git receipt operation kind %q", receipt.OperationKind)
 	}
-	if len(receipt.OperationPayload) == 0 || len(receipt.OperationPayload) > maxGitOperationPayload || !json.Valid(receipt.OperationPayload) {
+	if len(receipt.OperationPayload) == 0 || len(receipt.OperationPayload) > maxGitOperationPayload || !jsontext.Value(receipt.OperationPayload).IsValid(jsontext.AllowDuplicateNames(true), jsontext.AllowInvalidUTF8(true)) {
 		return fmt.Errorf("replication: invalid Git receipt operation payload")
 	}
 	if !strings.HasPrefix(receipt.RemoteRef, "refs/heads/") {
@@ -770,7 +772,7 @@ func (d *GitRemoteDurability) activateReceipt(ctx context.Context, receipt GitCo
 	if err != nil {
 		return GitCommitReceipt{}, err
 	}
-	encoded, err := json.Marshal(sealed)
+	encoded, err := jsonv2.Marshal(sealed, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return GitCommitReceipt{}, err
 	}
@@ -875,7 +877,7 @@ func (d *GitRemoteDurability) readOperation(ctx context.Context, operationID str
 			return GitCommitReceipt{}, "", err
 		}
 		var receipt GitCommitReceipt
-		if err := json.Unmarshal(data, &receipt); err != nil {
+		if err := jsonv2.Unmarshal(data, &receipt, jsonv1.DefaultOptionsV1()); err != nil {
 			return GitCommitReceipt{}, "", fmt.Errorf("replication: decode %s receipt: %w", phase, err)
 		}
 		if err := d.validateReceipt(ctx, receipt, phase == "pending"); err != nil {
@@ -911,7 +913,7 @@ func (d *GitRemoteDurability) otherPendingOperation(ctx context.Context, operati
 			return "", err
 		}
 		var receipt GitCommitReceipt
-		if err := json.Unmarshal(data, &receipt); err != nil {
+		if err := jsonv2.Unmarshal(data, &receipt, jsonv1.DefaultOptionsV1()); err != nil {
 			return "", err
 		}
 		if err := verifyGitReceipt(receipt); err != nil {
@@ -1080,11 +1082,13 @@ func (d *GitRemoteDurability) git(ctx context.Context, args ...string) ([]byte, 
 }
 
 func jsonBytesEqual(a, b []byte) bool {
-	var left, right bytes.Buffer
-	if json.Compact(&left, a) != nil || json.Compact(&right, b) != nil {
+	left := jsontext.Value(bytes.Clone(a))
+	right := jsontext.Value(bytes.Clone(b))
+	if left.Compact(jsontext.PreserveRawStrings(false), jsontext.EscapeForHTML(true)) != nil ||
+		right.Compact(jsontext.PreserveRawStrings(false), jsontext.EscapeForHTML(true)) != nil {
 		return false
 	}
-	return bytes.Equal(left.Bytes(), right.Bytes())
+	return bytes.Equal(left, right)
 }
 
 func containsString(values []string, want string) bool {

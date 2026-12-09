@@ -4,7 +4,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"sort"
@@ -82,7 +83,7 @@ func foldRuns(events []replication.Event) (map[string]state.Run, error) {
 		switch event.Kind {
 		case KindRunStarted:
 			var payload runStartedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindRunStarted, err)
 			}
 			runs[payload.RunID] = state.Run{
@@ -93,7 +94,7 @@ func foldRuns(events []replication.Event) (map[string]state.Run, error) {
 			}
 		case KindRunFinished:
 			var payload runFinishedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindRunFinished, err)
 			}
 			if run, ok := runs[payload.RunID]; ok {
@@ -104,7 +105,7 @@ func foldRuns(events []replication.Event) (map[string]state.Run, error) {
 			}
 		case KindRunCorrected:
 			var payload runCorrectedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindRunCorrected, err)
 			}
 			if run, ok := runs[payload.RunID]; ok {
@@ -114,7 +115,7 @@ func foldRuns(events []replication.Event) (map[string]state.Run, error) {
 			}
 		case KindRunTransitioned:
 			var payload runTransitionedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindRunTransitioned, err)
 			}
 			if run, ok := runs[payload.RunID]; ok {

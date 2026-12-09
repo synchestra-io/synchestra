@@ -5,7 +5,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"strings"
@@ -39,7 +40,7 @@ func (s *Store) loadCursors(ctx context.Context) (map[string]state.Cursor, error
 	cursors := make(map[string]state.Cursor, len(events))
 	for _, event := range events {
 		var payload cursorAdvancedPayload
-		if err := json.Unmarshal(event.Payload, &payload); err != nil {
+		if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("agentstore: decode %s: %w", KindCursorAdvanced, err)
 		}
 		// Events replay in journal order, so the last write for a consumer
@@ -98,7 +99,7 @@ func foldCursor(events []replication.Event, consumerID string) (state.Cursor, er
 	var cursor state.Cursor
 	for _, event := range events {
 		var payload cursorAdvancedPayload
-		if err := json.Unmarshal(event.Payload, &payload); err != nil {
+		if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 			return state.Cursor{}, fmt.Errorf("agentstore: decode %s: %w", KindCursorAdvanced, err)
 		}
 		if payload.ConsumerID == consumerID {

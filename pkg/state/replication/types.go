@@ -6,7 +6,10 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
+	"errors"
 	"fmt"
 	"io"
 	"sort"
@@ -111,19 +114,19 @@ func (c Cursor) IsZero() bool { return c.Epoch == 0 && c.Sequence == 0 }
 // Payload is an object encoded as canonical JSON by NewEvent; callers must not
 // mutate it after append.
 type Event struct {
-	Schema         string          `json:"schema"`
-	ProjectID      string          `json:"project_id"`
-	EventID        string          `json:"event_id"`
-	Cursor         Cursor          `json:"cursor"`
-	OccurredAt     time.Time       `json:"occurred_at"`
-	ActorID        string          `json:"actor_id"`
-	CommandID      string          `json:"command_id"`
-	IdempotencyKey string          `json:"idempotency_key"`
-	Kind           string          `json:"kind"`
-	CorrelationID  string          `json:"correlation_id,omitempty"`
-	Payload        json.RawMessage `json:"payload"`
-	PreviousHash   string          `json:"previous_hash,omitempty"`
-	Checksum       string          `json:"checksum"`
+	Schema         string            `json:"schema"`
+	ProjectID      string            `json:"project_id"`
+	EventID        string            `json:"event_id"`
+	Cursor         Cursor            `json:"cursor"`
+	OccurredAt     time.Time         `json:"occurred_at"`
+	ActorID        string            `json:"actor_id"`
+	CommandID      string            `json:"command_id"`
+	IdempotencyKey string            `json:"idempotency_key"`
+	Kind           string            `json:"kind"`
+	CorrelationID  string            `json:"correlation_id,omitempty"`
+	Payload        jsonv1.RawMessage `json:"payload"`
+	PreviousHash   string            `json:"previous_hash,omitempty"`
+	Checksum       string            `json:"checksum"`
 }
 
 const EventSchemaV1 = "https://synchestra.io/schemas/state-change/v1"
@@ -192,29 +195,39 @@ func validateEventFields(event Event) error {
 // canonicalPayload accepts a JSON object and preserves numeric lexemes via
 // json.Number; decoding through float64 would silently corrupt large integer
 // identifiers before they become part of the signed checksum.
-func canonicalPayload(payload json.RawMessage) ([]byte, error) {
-	decoder := json.NewDecoder(bytes.NewReader(payload))
-	decoder.UseNumber()
+func canonicalPayload(payload jsonv1.RawMessage) ([]byte, error) {
+	dec := jsontext.NewDecoder(bytes.NewReader(payload))
 	var value any
-	if err := decoder.Decode(&value); err != nil {
+	if err := jsonv2.UnmarshalDecode(dec, &value, jsonv1.DefaultOptionsV1(), jsonv2.WithUnmarshalers(
+		jsonv2.UnmarshalFromFunc(func(d *jsontext.Decoder, val *any) error {
+			if d.PeekKind() != '0' {
+				return errors.ErrUnsupported
+			}
+			tok, err := d.ReadToken()
+			if err == nil {
+				*val = jsonv1.Number(tok.String())
+			}
+			return err
+		}),
+	)); err != nil {
 		return nil, fmt.Errorf("replication: decode payload: %w", err)
 	}
-	if err := ensureEOF(decoder); err != nil {
+	if err := ensureEOF(dec); err != nil {
 		return nil, err
 	}
 	if _, ok := value.(map[string]any); !ok {
 		return nil, fmt.Errorf("replication: payload must be an object")
 	}
-	canonical, err := json.Marshal(value)
+	canonical, err := jsonv2.Marshal(value, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return nil, fmt.Errorf("replication: canonicalize payload: %w", err)
 	}
 	return canonical, nil
 }
 
-func ensureEOF(decoder *json.Decoder) error {
+func ensureEOF(dec *jsontext.Decoder) error {
 	var extra any
-	if err := decoder.Decode(&extra); err != io.EOF {
+	if err := jsonv2.UnmarshalDecode(dec, &extra, jsonv1.DefaultOptionsV1()); err != io.EOF {
 		if err == nil {
 			return fmt.Errorf("replication: payload has trailing JSON value")
 		}
@@ -226,7 +239,7 @@ func ensureEOF(decoder *json.Decoder) error {
 func eventHash(event Event) (string, error) {
 	copy := event
 	copy.Checksum = ""
-	encoded, err := json.Marshal(copy)
+	encoded, err := jsonv2.Marshal(copy, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return "", fmt.Errorf("replication: encode event checksum: %w", err)
 	}

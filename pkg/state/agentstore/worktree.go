@@ -5,7 +5,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"sort"
 	"strings"
@@ -122,7 +123,7 @@ func (s *Store) loadWorktreeProjection(ctx context.Context) (map[string]state.Wo
 		switch event.Kind {
 		case KindWorktreeClaimed:
 			var payload worktreeClaimedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindWorktreeClaimed, err)
 			}
 			claims[payload.ClaimID] = state.WorktreeClaim{
@@ -134,7 +135,7 @@ func (s *Store) loadWorktreeProjection(ctx context.Context) (map[string]state.Wo
 			}
 		case KindWorktreeRenewed:
 			var payload worktreeRenewedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindWorktreeRenewed, err)
 			}
 			if claim, ok := claims[payload.ClaimID]; ok {
@@ -144,7 +145,7 @@ func (s *Store) loadWorktreeProjection(ctx context.Context) (map[string]state.Wo
 			}
 		case KindWorktreeReleased:
 			var payload worktreeReleasedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindWorktreeReleased, err)
 			}
 			if claim, ok := claims[payload.ClaimID]; ok {
@@ -154,7 +155,7 @@ func (s *Store) loadWorktreeProjection(ctx context.Context) (map[string]state.Wo
 			}
 		case KindWorktreeReclaimed:
 			var payload worktreeReclaimedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindWorktreeReclaimed, err)
 			}
 			if superseded, ok := claims[payload.SupersededClaimID]; ok && superseded.ReleasedAt == nil {
@@ -171,7 +172,7 @@ func (s *Store) loadWorktreeProjection(ctx context.Context) (map[string]state.Wo
 			}
 		case KindWorktreeHandedOff:
 			var payload worktreeHandedOffPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindWorktreeHandedOff, err)
 			}
 			if claim, ok := claims[payload.ClaimID]; ok {

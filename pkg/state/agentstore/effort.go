@@ -4,7 +4,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"sort"
@@ -70,7 +71,7 @@ func foldEfforts(events []replication.Event) (map[string]state.Effort, error) {
 		switch event.Kind {
 		case KindEffortCreated:
 			var payload effortCreatedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindEffortCreated, err)
 			}
 			efforts[payload.EffortID] = state.Effort{
@@ -81,7 +82,7 @@ func foldEfforts(events []replication.Event) (map[string]state.Effort, error) {
 			}
 		case KindEffortTransitioned:
 			var payload effortTransitionedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return nil, fmt.Errorf("agentstore: decode %s: %w", KindEffortTransitioned, err)
 			}
 			if effort, ok := efforts[payload.EffortID]; ok {

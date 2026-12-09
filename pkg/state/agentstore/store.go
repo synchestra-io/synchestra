@@ -16,7 +16,8 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"time"
@@ -182,7 +183,7 @@ func (s *Store) snapshot(ctx context.Context, kinds ...string) (replication.Curs
 // tryAppendAt builds and appends one event pinned to a specific (head,
 // headHash) snapshot, without re-reading the journal. It does not retry.
 func (s *Store) tryAppendAt(ctx context.Context, head replication.Cursor, headHash string, kind, correlationID string, payload any) (replication.Event, error) {
-	encoded, err := json.Marshal(payload)
+	encoded, err := jsonv2.Marshal(payload, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return replication.Event{}, fmt.Errorf("agentstore: encode %s payload: %w", kind, err)
 	}
@@ -197,7 +198,7 @@ func (s *Store) tryAppendAt(ctx context.Context, head replication.Cursor, headHa
 		IdempotencyKey: id,
 		Kind:           kind,
 		CorrelationID:  correlationID,
-		Payload:        json.RawMessage(encoded),
+		Payload:        jsonv1.RawMessage(encoded),
 		PreviousHash:   headHash,
 	})
 	if err != nil {

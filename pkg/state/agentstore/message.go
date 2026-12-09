@@ -5,7 +5,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"sort"
 	"strings"
@@ -88,7 +89,7 @@ func (s *Store) loadMessages(ctx context.Context) (map[string]state.Message, err
 	messages := make(map[string]state.Message, len(events))
 	for _, event := range events {
 		var payload messageSentPayload
-		if err := json.Unmarshal(event.Payload, &payload); err != nil {
+		if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("agentstore: decode %s: %w", KindMessageSent, err)
 		}
 		messages[payload.MessageID] = state.Message{

@@ -4,7 +4,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"sort"
 	"time"
@@ -54,7 +55,7 @@ func (a activityStore) List(ctx context.Context, filter state.ActivityFilter) ([
 	result := make([]state.ActivityRecord, 0, len(events))
 	for _, event := range events {
 		var payload activityRecordedPayload
-		if err := json.Unmarshal(event.Payload, &payload); err != nil {
+		if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("agentstore: decode %s: %w", KindActivityRecorded, err)
 		}
 		if filter.EffortID != "" && payload.EffortID != filter.EffortID {

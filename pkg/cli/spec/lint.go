@@ -3,7 +3,9 @@ package spec
 // Features implemented: cli/spec/lint
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"sort"
 	"strings"
@@ -128,7 +130,7 @@ func outputJSON(violations []lint.Violation) error {
 	if violations == nil {
 		violations = []lint.Violation{}
 	}
-	data, err := json.MarshalIndent(violations, "", "  ")
+	data, err := jsonv2.Marshal(violations, jsonv1.DefaultOptionsV1(), jsontext.WithIndent("  "))
 	if err != nil {
 		return err
 	}

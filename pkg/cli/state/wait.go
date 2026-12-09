@@ -5,7 +5,9 @@ package state
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"os"
@@ -236,9 +238,7 @@ func printWaitResult(cmd *cobra.Command, format string, result replication.Barri
 		out.Error = waitErr.Error()
 	}
 	if format == "json" {
-		encoder := json.NewEncoder(cmd.OutOrStdout())
-		encoder.SetIndent("", "  ")
-		return encoder.Encode(out)
+		return jsonv2.MarshalEncode(jsontext.NewEncoder(cmd.OutOrStdout(), jsontext.WithIndent("  ")), out, jsonv1.DefaultOptionsV1())
 	}
 	if out.Satisfied {
 		durability := "locally applied"
