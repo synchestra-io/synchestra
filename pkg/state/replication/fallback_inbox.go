@@ -8,7 +8,8 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"sort"
 	"strings"
@@ -21,17 +22,17 @@ import (
 // it has no authority cursor, previous hash, or journal checksum chain: the
 // Git replica is not an authority and may not allocate any of those values.
 type FallbackEnvelope struct {
-	Schema         string          `json:"schema"`
-	ProjectID      string          `json:"project_id"`
-	EnvelopeID     string          `json:"envelope_id"`
-	OccurredAt     time.Time       `json:"occurred_at"`
-	ActorID        string          `json:"actor_id"`
-	CommandID      string          `json:"command_id"`
-	IdempotencyKey string          `json:"idempotency_key"`
-	Kind           string          `json:"kind"`
-	CorrelationID  string          `json:"correlation_id,omitempty"`
-	Payload        json.RawMessage `json:"payload"`
-	Checksum       string          `json:"checksum"`
+	Schema         string            `json:"schema"`
+	ProjectID      string            `json:"project_id"`
+	EnvelopeID     string            `json:"envelope_id"`
+	OccurredAt     time.Time         `json:"occurred_at"`
+	ActorID        string            `json:"actor_id"`
+	CommandID      string            `json:"command_id"`
+	IdempotencyKey string            `json:"idempotency_key"`
+	Kind           string            `json:"kind"`
+	CorrelationID  string            `json:"correlation_id,omitempty"`
+	Payload        jsonv1.RawMessage `json:"payload"`
+	Checksum       string            `json:"checksum"`
 }
 
 const FallbackEnvelopeSchemaV1 = "https://synchestra.io/schemas/fallback-envelope/v1"
@@ -88,7 +89,7 @@ func (e FallbackEnvelope) validate() error {
 func fallbackChecksum(envelope FallbackEnvelope) string {
 	copy := envelope
 	copy.Checksum = ""
-	encoded, _ := json.Marshal(copy)
+	encoded, _ := jsonv2.Marshal(copy, jsonv1.DefaultOptionsV1())
 	hash := sha256.Sum256(encoded)
 	return "sha256:" + hex.EncodeToString(hash[:])
 }
@@ -139,7 +140,7 @@ func (i *GitFallbackInboxPush) AppendFallbackAndPush(ctx context.Context, envelo
 	if err := envelope.Verify(); err != nil {
 		return GitCommitReceipt{}, err
 	}
-	payload, err := json.Marshal(envelope)
+	payload, err := jsonv2.Marshal(envelope, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return GitCommitReceipt{}, err
 	}
@@ -161,9 +162,9 @@ func (i *GitFallbackInboxPush) AppendFallbackAndPush(ctx context.Context, envelo
 }
 
 func (i *GitFallbackInboxPush) ResumeOperation(ctx context.Context, operationID string) (GitCommitReceipt, error) {
-	return i.remote.resumeOperation(ctx, operationID, []string{gitOperationFallbackV1}, func(_ string, payload json.RawMessage) (func() error, func() (bool, error), error) {
+	return i.remote.resumeOperation(ctx, operationID, []string{gitOperationFallbackV1}, func(_ string, payload jsonv1.RawMessage) (func() error, func() (bool, error), error) {
 		var envelope FallbackEnvelope
-		if err := json.Unmarshal(payload, &envelope); err != nil {
+		if err := jsonv2.Unmarshal(payload, &envelope, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, nil, fmt.Errorf("replication: decode pending fallback envelope: %w", err)
 		}
 		if err := envelope.Verify(); err != nil {
@@ -222,7 +223,7 @@ func (i *DALFallbackInbox) AppendFallback(ctx context.Context, envelope Fallback
 				return fmt.Errorf("replication: fallback idempotency key %q reused", envelope.IdempotencyKey)
 			}
 		}
-		encoded, err := json.Marshal(envelope)
+		encoded, err := jsonv2.Marshal(envelope, jsonv1.DefaultOptionsV1())
 		if err != nil {
 			return err
 		}
@@ -242,7 +243,7 @@ func loadFallbackEnvelopes(ctx context.Context, executor queryExecutor, projectI
 	result := make([]FallbackEnvelope, 0, len(encoded))
 	for _, value := range encoded {
 		var envelope FallbackEnvelope
-		if err := json.Unmarshal([]byte(value), &envelope); err != nil {
+		if err := jsonv2.Unmarshal([]byte(value), &envelope, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("replication: decode fallback envelope: %w", err)
 		}
 		if envelope.ProjectID == projectID {

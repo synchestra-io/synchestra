@@ -6,7 +6,8 @@ package runner
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -164,7 +165,7 @@ func (c *dispatchClient) dispatchURL(dispatchID, operation string) *url.URL {
 func (c *dispatchClient) doJSON(ctx context.Context, method string, endpoint *url.URL, requestBody any, responseBody any) error {
 	var body io.Reader
 	if requestBody != nil {
-		encoded, err := json.Marshal(requestBody)
+		encoded, err := jsonv2.Marshal(requestBody, jsonv1.DefaultOptionsV1())
 		if err != nil {
 			return unexpected("encode Hub request", err)
 		}
@@ -196,7 +197,7 @@ func (c *dispatchClient) doJSON(ctx context.Context, method string, endpoint *ur
 	if response.StatusCode < http.StatusOK || response.StatusCode >= http.StatusMultipleChoices {
 		var apiError dispatchcontract.APIError
 		if len(data) > 0 {
-			if err := json.Unmarshal(data, &apiError); err != nil {
+			if err := jsonv2.Unmarshal(data, &apiError, jsonv1.DefaultOptionsV1()); err != nil {
 				apiError = dispatchcontract.APIError{
 					Code:    "HUB_ERROR",
 					Message: fmt.Sprintf("Hub request failed with HTTP %d", response.StatusCode),
@@ -208,7 +209,7 @@ func (c *dispatchClient) doJSON(ctx context.Context, method string, endpoint *ur
 	if len(data) == 0 {
 		return unexpected("Hub returned an empty response", nil)
 	}
-	if err := json.Unmarshal(data, responseBody); err != nil {
+	if err := jsonv2.Unmarshal(data, responseBody, jsonv1.DefaultOptionsV1()); err != nil {
 		return unexpected("decode Hub response", err)
 	}
 	return nil

@@ -5,7 +5,9 @@ package feature
 
 import (
 	"bufio"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"strings"
@@ -68,9 +70,7 @@ func writeFeatureInfo(w io.Writer, formatFlag string, info feature.Info) error {
 		}
 		return enc.Close()
 	case "json":
-		enc := json.NewEncoder(w)
-		enc.SetIndent("", "  ")
-		return enc.Encode(info)
+		return jsonv2.MarshalEncode(jsontext.NewEncoder(w, jsontext.WithIndent("  ")), info, jsonv1.DefaultOptionsV1())
 	case "text":
 		return writeTextInfo(w, info)
 	}

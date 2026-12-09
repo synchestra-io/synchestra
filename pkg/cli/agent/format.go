@@ -4,7 +4,9 @@ package agent
 // Features depended on:  agent-coordination
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"io"
 
 	"github.com/synchestra-io/specscore/pkg/exitcode"
@@ -155,9 +157,7 @@ func writeValue(w io.Writer, format string, v any) error {
 		}
 		return enc.Close()
 	case "json":
-		enc := json.NewEncoder(w)
-		enc.SetIndent("", "  ")
-		return enc.Encode(v)
+		return jsonv2.MarshalEncode(jsontext.NewEncoder(w, jsontext.WithIndent("  ")), v, jsonv1.DefaultOptionsV1())
 	default:
 		return exitcode.InvalidArgsErrorf("invalid --format value %q: must be yaml or json", format)
 	}

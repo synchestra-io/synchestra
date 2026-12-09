@@ -6,7 +6,8 @@ package replication
 import (
 	"context"
 	"encoding/base64"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -321,7 +322,7 @@ func (j *DALJournal) commitOneLocked(ctx context.Context, tx dal.ReadwriteTransa
 	} else if found {
 		return nil, fmt.Errorf("replication: idempotency key %q already belongs to event %q", event.IdempotencyKey, existingID)
 	}
-	encoded, err := json.Marshal(event)
+	encoded, err := jsonv2.Marshal(event, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return nil, &infraCommitError{fmt.Errorf("replication: encode event: %w", err)}
 	}
@@ -597,7 +598,7 @@ func loadCollection(ctx context.Context, executor queryExecutor, collection stri
 	events := make([]Event, 0, len(encoded))
 	for _, value := range encoded {
 		var event Event
-		if err := json.Unmarshal([]byte(value), &event); err != nil {
+		if err := jsonv2.Unmarshal([]byte(value), &event, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("replication: decode %s: %w", collection, err)
 		}
 		if err := event.Verify(); err != nil {
@@ -684,7 +685,7 @@ func loadOutboxEvents(ctx context.Context, executor queryExecutor, projectID, re
 			return nil, fmt.Errorf("replication: %s record %v has no event_json", outboxCollection, rec.Key().ID)
 		}
 		var event Event
-		if err := json.Unmarshal([]byte(encoded), &event); err != nil {
+		if err := jsonv2.Unmarshal([]byte(encoded), &event, jsonv1.DefaultOptionsV1()); err != nil {
 			return nil, fmt.Errorf("replication: decode %s: %w", outboxCollection, err)
 		}
 		if err := event.Verify(); err != nil {

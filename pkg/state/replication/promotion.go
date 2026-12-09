@@ -5,7 +5,8 @@ package replication
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"strings"
@@ -337,7 +338,7 @@ func ensureFenced(ctx context.Context, active PromotableJournal, candidateEndpoi
 			return Event{}, false, fmt.Errorf("%w: %q is a replica, not fenced for this promotion", ErrPromotionSourceNotActive, active.EndpointID())
 		}
 		var payload promotionCheckpointPayload
-		if err := json.Unmarshal(head.Payload, &payload); err != nil {
+		if err := jsonv2.Unmarshal(head.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 			return Event{}, false, fmt.Errorf("replication: decode fenced checkpoint payload: %w", err)
 		}
 		if payload.NewActiveEndpointID != candidateEndpointID {
@@ -362,11 +363,11 @@ func buildPromotionCheckpoint(projectID, formerActiveEndpointID, newActiveEndpoi
 	if idempotencyKey == "" {
 		idempotencyKey = fmt.Sprintf("promotion:%s:%s", formerActiveEndpointID, newActiveEndpointID)
 	}
-	payload, err := json.Marshal(promotionCheckpointPayload{
+	payload, err := jsonv2.Marshal(promotionCheckpointPayload{
 		FormerActiveEndpointID: formerActiveEndpointID,
 		NewActiveEndpointID:    newActiveEndpointID,
 		Reason:                 request.Reason,
-	})
+	}, jsonv1.DefaultOptionsV1())
 	if err != nil {
 		return Event{}, fmt.Errorf("replication: encode promotion checkpoint payload: %w", err)
 	}

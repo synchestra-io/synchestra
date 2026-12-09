@@ -8,7 +8,9 @@ package feature
 
 import (
 	"bufio"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"strings"
@@ -44,9 +46,7 @@ func writeEnrichedYAML(w io.Writer, features []*feature.EnrichedFeature) error {
 
 // writeEnrichedJSON encodes enriched features as JSON.
 func writeEnrichedJSON(w io.Writer, features []*feature.EnrichedFeature) error {
-	enc := json.NewEncoder(w)
-	enc.SetIndent("", "  ")
-	return enc.Encode(features)
+	return jsonv2.MarshalEncode(jsontext.NewEncoder(w, jsontext.WithIndent("  ")), features, jsonv1.DefaultOptionsV1())
 }
 
 // writeEnrichedOutput writes enriched features in the specified format.

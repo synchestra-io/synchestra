@@ -5,7 +5,9 @@ package runner
 
 import (
 	"bufio"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"strings"
@@ -57,9 +59,7 @@ type retryOutput struct {
 }
 
 func writeJSON(writer io.Writer, value any) error {
-	encoder := json.NewEncoder(writer)
-	encoder.SetEscapeHTML(false)
-	if err := encoder.Encode(value); err != nil {
+	if err := jsonv2.MarshalEncode(jsontext.NewEncoder(writer), value, jsonv1.DefaultOptionsV1(), jsontext.EscapeForHTML(false)); err != nil {
 		return unexpected("write JSON output", err)
 	}
 	return nil

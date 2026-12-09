@@ -5,7 +5,9 @@ package task
 
 import (
 	"encoding/csv"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"io"
 	"strings"
@@ -58,9 +60,7 @@ func writeTaskList(w io.Writer, format string, tasks []state.CoordinatedTask) er
 	}
 	switch format {
 	case "json":
-		enc := json.NewEncoder(w)
-		enc.SetIndent("", "  ")
-		return enc.Encode(outputs)
+		return jsonv2.MarshalEncode(jsontext.NewEncoder(w, jsontext.WithIndent("  ")), outputs, jsonv1.DefaultOptionsV1())
 	case "yaml":
 		enc := yaml.NewEncoder(w)
 		enc.SetIndent(2)
@@ -82,9 +82,7 @@ func writeTask(w io.Writer, format string, t state.CoordinatedTask) error {
 	o := toTaskOutput(t)
 	switch format {
 	case "json":
-		enc := json.NewEncoder(w)
-		enc.SetIndent("", "  ")
-		return enc.Encode(o)
+		return jsonv2.MarshalEncode(jsontext.NewEncoder(w, jsontext.WithIndent("  ")), o, jsonv1.DefaultOptionsV1())
 	case "yaml":
 		enc := yaml.NewEncoder(w)
 		enc.SetIndent(2)

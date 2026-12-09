@@ -5,7 +5,8 @@ package agentstore
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	jsonv2 "encoding/json/v2"
 	"errors"
 	"fmt"
 	"strings"
@@ -126,7 +127,7 @@ func foldLeaseProjection(events []replication.Event) (leaseProjection, error) {
 		switch event.Kind {
 		case KindLeaseAcquired:
 			var payload leaseAcquiredPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return leaseProjection{}, fmt.Errorf("agentstore: decode %s: %w", KindLeaseAcquired, err)
 			}
 			lease := state.AuthorityLease{
@@ -139,7 +140,7 @@ func foldLeaseProjection(events []replication.Event) (leaseProjection, error) {
 			proj.byResource[lease.Resource] = lease.ID
 		case KindLeaseRenewed:
 			var payload leaseRenewedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return leaseProjection{}, fmt.Errorf("agentstore: decode %s: %w", KindLeaseRenewed, err)
 			}
 			// A Renewed event for an ID the fold has already marked
@@ -156,7 +157,7 @@ func foldLeaseProjection(events []replication.Event) (leaseProjection, error) {
 			}
 		case KindLeaseReleased:
 			var payload leaseReleasedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return leaseProjection{}, fmt.Errorf("agentstore: decode %s: %w", KindLeaseReleased, err)
 			}
 			if lease, ok := proj.byID[payload.LeaseID]; ok {
@@ -167,7 +168,7 @@ func foldLeaseProjection(events []replication.Event) (leaseProjection, error) {
 			}
 		case KindLeaseReclaimed:
 			var payload leaseReclaimedPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return leaseProjection{}, fmt.Errorf("agentstore: decode %s: %w", KindLeaseReclaimed, err)
 			}
 			// Release the superseded (abandoned) lease first...
@@ -188,7 +189,7 @@ func foldLeaseProjection(events []replication.Event) (leaseProjection, error) {
 			proj.byResource[lease.Resource] = lease.ID
 		case KindLeaseTransferred:
 			var payload leaseTransferredPayload
-			if err := json.Unmarshal(event.Payload, &payload); err != nil {
+			if err := jsonv2.Unmarshal(event.Payload, &payload, jsonv1.DefaultOptionsV1()); err != nil {
 				return leaseProjection{}, fmt.Errorf("agentstore: decode %s: %w", KindLeaseTransferred, err)
 			}
 			// Same guard as KindLeaseRenewed above: a Transferred event
