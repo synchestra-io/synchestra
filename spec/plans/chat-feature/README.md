@@ -50,4 +50,4 @@ Phases 3-5 from the original roadmap do not yet have their own detailed developm
 - Should the web UI be part of the existing [UI](../../features/ui/README.md) feature's implementation plan, or does it warrant its own plan?
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

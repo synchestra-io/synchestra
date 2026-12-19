@@ -595,4 +595,4 @@ git commit -m "feat(landing): add Sempé-inspired hero illustration"
 - Retina asset (`hero-scene-2x.webp`) is mentioned in the spec but may not be needed if the base image is high enough resolution. Decide after testing.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

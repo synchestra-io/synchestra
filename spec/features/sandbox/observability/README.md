@@ -1,6 +1,6 @@
 # Monitoring, Logging, and Alerting
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/observability?op=request-change) |
 ## Overview
 
 > **Related documents:** [orchestrator.md](../orchestrator/README.md) (event bus and health checks), [lifecycle.md](../orchestrator/lifecycle.md) (lifecycle events), [http-api.md](../orchestrator/http-api.md) (admin health endpoints), [outstanding-questions.md](../outstanding-questions.md) (open design questions).
@@ -365,4 +365,4 @@ internal/sandbox/observability/
 5. Should alert thresholds (e.g., 90% disk, 5% error rate) be configurable at runtime or fixed at deploy time?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

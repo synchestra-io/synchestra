@@ -1,6 +1,6 @@
 # Feature: LSP for Specifications
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/lsp?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -140,4 +140,4 @@ Not defined yet.
 - How should the server handle spec repositories that don't yet have the CLI's feature-parsing packages implemented? Graceful degradation with partial capabilities, or refuse to start?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

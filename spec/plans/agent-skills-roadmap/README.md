@@ -430,4 +430,4 @@ These decisions were made during feature specification and should not be revisit
 - Is there a role for a `skill recommend` meta-command that suggests which skill to use given a natural language intent?
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

@@ -7,7 +7,7 @@
 
 # Command Group: `synchestra spec`
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec?op=request-change) |
 **Parent:** [CLI](../README.md)
 
 Commands for validating and searching Synchestra specification repositories. The `spec` command group provides tools to ensure specification tree integrity, validate structural conventions, and query spec content.
@@ -39,4 +39,4 @@ Specification commands treat spec repositories as queryable data structures, not
 - ~~Should `spec search` support semantic search in addition to keyword matching, or stick to keyword-only for phase 1?~~ Resolved: keyword-first with spec-aware enrichment (`--section`, `--status`, `--type`, `--refs`). See [search spec](search/README.md).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

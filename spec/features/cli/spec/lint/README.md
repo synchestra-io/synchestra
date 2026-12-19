@@ -1,6 +1,6 @@
 # Command: `synchestra spec lint`
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/spec/lint?op=request-change) |
 **Parent:** [spec](../README.md)
 
 Validates a Synchestra specification repository for structural convention violations. Checks that all directories have README.md files, required sections (Outstanding Questions) are present, heading levels are consistent, feature references are valid, internal links resolve, and specification indices are up-to-date.
@@ -141,4 +141,4 @@ $ synchestra spec lint /path/to/custom/spec
 - Should code annotations checking be scoped to specific directories (e.g., only `pkg/cli/`) or all `.go` files?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

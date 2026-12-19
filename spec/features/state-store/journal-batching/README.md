@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
 # Feature: Journal Group-Commit Batching
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/state-store/journal-batching?op=request-change) |
 **Status:** Approved
 **Source Ideas:** —
 **Parent:** [State Store](../)
@@ -126,3 +126,6 @@ the same order and fan-out as unbatched appends would have produced.
   instead of waiting out the time window? Today the answer is no — the exit
   flush covers one-shot CLI processes, and long-running servers amortize the
   window — but interactive latency evidence may reopen this.
+
+---
+*This document follows the https://specscore.org/feature-specification*

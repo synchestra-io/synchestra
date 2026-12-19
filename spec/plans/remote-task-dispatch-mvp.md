@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 # Plan: Remote Task Dispatch MVP
@@ -279,4 +279,4 @@ None. Every acceptance criterion of the source Feature is covered by at least on
 Local validation includes full repository tests/build/vet/lint, Firestore emulator concurrency/restart, plugin validation, temporary Git publication, injected persistence/transport/executor/shutdown failures, and the complete public CLI -> durable Hub -> outbound worker -> isolated executor -> review branch flow. Local race tests remain unavailable because the current toolchain has CGO disabled and no C compiler. No PR is merged, no live worker is changed, and no application is deployed.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

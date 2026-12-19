@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
 # Feature: Dispatch Worker
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch/worker?op=request-change) |
 **Status:** Approved
 **Source Ideas:** [Remote Dispatch](https://github.com/synchestra-io/synchestra-marketing/blob/main/ideas/remote-dispatch.md)
 
@@ -112,4 +112,4 @@ Integration checkpoint `84a8e6de275713baeabdb9d3c5b0eb76e17da923` passes the rea
 Operational hardening through `e98e9276321be3cc69ed21042136e18e0888ecc7` adds fixed-cardinality health diagnostics and lifecycle signals, claim-transport and shutdown-timeout failure injection, complete per-attempt diagnostic cleanup, atomic per-user upgrade/rollback guidance, and explicit cache/worktree retention behavior. The primary final-head vertical rerun passes in 29.32 seconds. No live service was changed.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

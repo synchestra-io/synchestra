@@ -1,6 +1,6 @@
 # Container Orchestrator
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/orchestrator?op=request-change) |
 ## Overview
 
 > **Related documents:** [lifecycle.md](lifecycle.md) (lifecycle phases and timing), [implementation-guide.md](implementation-guide.md) (Go implementation patterns), [http-api.md](http-api.md) (admin API endpoints), [monitoring.md](../observability/README.md) (health checks and metrics), [outstanding-questions.md](../outstanding-questions.md) (open design questions).
@@ -702,4 +702,4 @@ All metrics use the `synchestra_sandbox_` prefix. Labels follow Prometheus namin
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

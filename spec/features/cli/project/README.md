@@ -1,6 +1,6 @@
 # Command Group: `synchestra project`
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/project?op=request-change) |
 **Parent:** [CLI](../README.md)
 
 Read-only and lifecycle-management commands for an existing Synchestra-managed project — viewing configuration, updating settings, and managing the project's code repositories list.
@@ -42,4 +42,4 @@ Sub-group for managing code repositories — operates on `specscore.yaml#project
 - Whether `set` should ever write to `specscore.yaml` (project identity) or limit itself to the `synchestra.yaml` orchestration fields — to be decided when `set` is specified.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -250,4 +250,4 @@ Steps 2, 3, 8, and 9 can start in parallel after Step 1. Step 4 depends on Step 
 - Should workflow discovery cache results, or resolve dynamically on each request?
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

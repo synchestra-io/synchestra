@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
 # Feature: Remote Task Dispatch
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/dispatch?op=request-change) |
 **Status:** Approved
 **Source Ideas:** [Remote Dispatch](https://github.com/synchestra-io/synchestra-marketing/blob/main/ideas/remote-dispatch.md)
 
@@ -209,4 +209,4 @@ As of 2026-07-22, the versioned MVP contract and local execution path are implem
 The independent local suite passes all twelve scheduler/worker/executor behaviors and leaves a dirty caller checkout byte-for-byte unchanged. Full hardening validation also covers persistence, transport, executor-stage, and shutdown failures. The personal-VM and `dal-go` live proof remain unverified because the current execution environment is the Linux `ai` worker host itself and does not contain the required control-machine `vm` SSH alias or `/Users/alex` checkout. This environment must not certify itself through localhost or direct execution.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

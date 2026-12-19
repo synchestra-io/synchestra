@@ -1,6 +1,6 @@
 # Proposal: Merge user-authentication with host-auth
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication/proposals/merge-with-host-auth?op=request-change) |
 **Status:** draft
 **Target feature:** [user-authentication](../../README.md)
 **Related feature:** [host-auth](../../../host-auth/README.md)
@@ -98,4 +98,4 @@ Before either feature graduates from `Draft` to `Stable`. A feature marked `Stab
 - Does introducing an `authentication/` parent feature imply other grouping features (e.g., `runtime/`, `data/`) should also exist? Or is auth special because its layering is especially visible?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,6 +1,6 @@
 # Feature: REST API
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/api?op=request-change) |
 The REST API exposes Synchestra's coordination capabilities over HTTP, mirroring the CLI contract with JSON request/response semantics. It is the primary interface for the web UI, external integrations, and agents that prefer HTTP over direct git access.
 
 ## Relationship to CLI
@@ -50,4 +50,4 @@ The normative API specification lives in [`spec/api/`](../../api/README.md) as O
 - How should the API handle long-running git operations — synchronous response or async with polling?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

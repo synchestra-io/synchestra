@@ -1,6 +1,6 @@
 # Feature: Runner
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/runner?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -75,4 +75,4 @@ stateDiagram-v2
 5. What is the recovery model when a runner goes offline mid-session — auto-reassign tasks, hold for reconnection, or fail?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

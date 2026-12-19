@@ -1,6 +1,6 @@
 # Feature: SynchestraBot
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/bots/synchestra-bot?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -153,4 +153,4 @@ Not defined yet.
 - Should the linking flow support team-level linking (e.g., a shared Telegram group linked to a project) in a future iteration, or is that covered by the "group support" extension?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

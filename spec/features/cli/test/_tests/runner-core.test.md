@@ -389,4 +389,4 @@ rm -rf "$FIXTURE_DIR"
 ```
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

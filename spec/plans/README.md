@@ -29,4 +29,7 @@ None at this time.
 None at this time.
 
 ---
-*This index follows the https://specscore.md/plans-index-specification*
+*This index follows the https://specscore.org/plans-index-specification*
+
+---
+*This document follows the https://specscore.org/plans-index-specification*

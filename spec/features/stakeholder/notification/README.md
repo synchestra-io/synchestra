@@ -1,6 +1,6 @@
 # Feature: Stakeholder / Notification
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/notification?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -92,4 +92,4 @@ Not defined yet.
 - Should there be a "digest" mode that batches multiple pending decisions into a single notification for stakeholders who are assigned to many roles?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

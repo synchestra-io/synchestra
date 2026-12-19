@@ -249,4 +249,4 @@ All diagrams in feature specifications should use **mermaid syntax** instead of 
 - [channels](channels/README.md): 8 outstanding questions
 
 ---
-*This document follows the https://specscore.md/features-index-specification*
+*This document follows the https://specscore.org/features-index-specification*
