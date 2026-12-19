@@ -1,6 +1,6 @@
 # Feature: Project
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/project?op=request-change) |
 **Status:** Draft
 **Source Ideas:** —
 
@@ -143,4 +143,4 @@ The runner/host `project_ids` matcher accepts literal IDs and the `"*"` wildcard
 - When the regex extension to `project_ids` is delivered, should it support negative patterns (exclusions) or only inclusions?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

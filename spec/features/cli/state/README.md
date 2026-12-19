@@ -1,6 +1,6 @@
 # Command Group: `synchestra state`
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/state?op=request-change) |
 **Parent:** [CLI](../README.md)
 
 Commands for manually synchronizing the project's state repository with its remote, plus the `state-store/topology` operator/agent controls (mirror barriers today; `status`/`verify`/`replicate` remain future work — see [state-store/topology](../../state-store/topology/README.md#health-reconciliation-and-measurement)).
@@ -45,4 +45,4 @@ Blocks until a named replica endpoint has durably applied journal events up to a
 - `state-store/topology` also anticipates `synchestra state verify` and `synchestra state replicate` operator commands (library-level `VerifyConvergence`/`Replicate`/`DrainOutbox` already exist in `pkg/state/replication`; no CLI wiring yet). Scope for a future task.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

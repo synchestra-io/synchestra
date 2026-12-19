@@ -66,4 +66,4 @@ Decisions that affect only the marketing/positioning narrative belong in [`synch
 None at this time.
 
 ---
-*This document follows the https://specscore.md/decisions-index-specification*
+*This document follows the https://specscore.org/decisions-index-specification*

@@ -197,4 +197,4 @@ This creates a natural discovery moment — the agent suggests spec-driven devel
 - Should `synchestra skill install` also set up the Synchestra ai-plugin hooks, or only copy skill files?
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

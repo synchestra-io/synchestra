@@ -1,6 +1,6 @@
 # Feature: Model Selection
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/model-selection?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -75,4 +75,4 @@ Synchestra is not always the direct caller of the LLM. When an agent runs inside
 The Remote Task Dispatch slice is implemented without claiming completion of the broader conceptual routing feature. The scheduler persists requested and resolved profile, agent, model, effort, mapping version, and routing reason. Mapping version `ordered-capabilities-v1` ranks `fast`, `balanced`, and `large` across each worker's ordered advertised models/efforts, caps to the last advertised value, treats adapter aliases such as `sonnet` as opaque exact selectors, rejects unsupported exact selectors by default, and permits substitution only through an explicit allow-list/reason. Scheduler tests cover ordered mapping, exact aliases/effort, configured fallback, unsupported selectors, and incompatible protocol behavior; the local vertical E2E confirms the real Claude adapter receives exact `--model sonnet --effort high` arguments.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

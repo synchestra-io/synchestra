@@ -1932,4 +1932,4 @@ git commit -m "feat(dogfood): add initial ACs for project new and CLI lifecycle 
 ```
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

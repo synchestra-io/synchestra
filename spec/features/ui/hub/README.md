@@ -1,6 +1,6 @@
 # Feature: UI / Hub
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/hub?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -119,4 +119,4 @@ The choice affects offline behavior and rendering fidelity. This is an open ques
 - How does runner provisioning integrate with cloud provider APIs (AWS, GCP, etc.)?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

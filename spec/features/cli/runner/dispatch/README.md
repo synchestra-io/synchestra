@@ -1,6 +1,6 @@
 # Feature: CLI Runner Dispatch
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/cli/runner/dispatch?op=request-change) |
 **Status:** In Progress
 **Source Ideas:** —
 
@@ -120,4 +120,4 @@ Exit codes `80`–`89` are reserved for the CLI Runner feature; `101`–`109` fo
 [`synchestra` PR #9](https://github.com/synchestra-io/synchestra/pull/9) implements ad-hoc and SpecScore Plan/Task submission, immutable repository/base resolution, optional runner constraints, provider-neutral profiles, exact selectors, status/logs/retry/cancel, stable text/JSON output, and documented exit codes. Commit `08283992b6e5b77c1da8ffabdc90c6039de927e7` also prevents repository-owned configuration from redirecting the user's Hub bearer credential. Unit tests and the published local vertical E2E prove the CLI leaves staged, unstaged, and untracked caller state unchanged.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

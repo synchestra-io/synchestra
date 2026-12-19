@@ -2,7 +2,7 @@
 
 > [View in SpecStudio](https://specstudio.synchestra.io/project/features?id=synchestra@synchestra-io@github.com&path=spec%2Fideas) — graph, discussions, approvals
 
-Pre-spec one-pagers for Synchestra. Each Idea is a lint-clean problem-direction-MVP one-pager that may later promote into one or more SpecScore Features under [`../features/`](../features/README.md). The format is defined by [SpecScore Idea specification](https://specscore.md/idea-specification).
+Pre-spec one-pagers for Synchestra. Each Idea is a lint-clean problem-direction-MVP one-pager that may later promote into one or more SpecScore Features under [`../features/`](../features/README.md). The format is defined by [SpecScore Idea specification](https://specscore.org/idea-specification).
 
 ## Index
 
@@ -15,4 +15,4 @@ Pre-spec one-pagers for Synchestra. Each Idea is a lint-clean problem-direction-
 None at this time.
 
 ---
-*This document follows the https://specscore.md/ideas-index-specification*
+*This document follows the https://specscore.org/ideas-index-specification*

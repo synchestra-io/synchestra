@@ -1,6 +1,6 @@
 # Feature: Micro-Tasks
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/micro-tasks?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -131,4 +131,4 @@ micro-tasks:
 - How does `model_class` interact with the model-selection feature — does micro-task config feed into the same routing logic?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

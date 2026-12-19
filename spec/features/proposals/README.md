@@ -1,6 +1,6 @@
 # Feature: Proposals
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/proposals?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -280,4 +280,4 @@ This creates a bidirectional, traceable chain: **proposal → plan → tasks**.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

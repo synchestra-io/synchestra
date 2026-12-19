@@ -1,6 +1,6 @@
 # Feature: Conflict Resolution
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/conflict-resolution?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -54,4 +54,4 @@ The AI merge sub-agent assigns a confidence score to its resolution. Below a con
 - Should resolved conflicts be logged in a dedicated audit section of the affected document?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

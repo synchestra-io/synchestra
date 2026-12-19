@@ -1,6 +1,6 @@
 # Feature: Embedded State
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/embedded-state?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -209,4 +209,4 @@ The reverse is not supported — collapsing a dedicated state repo into embedded
 - Should `synchestra project init` require a remote, or support purely local (offline) usage? Local-only mode would skip the push step and set sync policy to `manual`.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

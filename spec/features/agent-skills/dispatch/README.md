@@ -1,11 +1,11 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
 # Feature: Dispatch Agent Command
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/agent-skills/dispatch?op=request-change) |
 **Status:** Approved
 **Source Ideas:** [Remote Dispatch](https://github.com/synchestra-io/synchestra-marketing/blob/main/ideas/remote-dispatch.md)
 
@@ -92,4 +92,4 @@ The plugin recognizes provider-neutral `@fast`, `@balanced`, and `@large`, plus 
 [`ai-plugin-synchestra` PR #2](https://github.com/synchestra-io/ai-plugin-synchestra/pull/2), through commit `42febf9ac51057020284419cbedd471cfaece5a1`, adds the namespaced `/synchestra:dispatch` command and thin runner reference. It parses `@fast`, `@balanced`, `@large`, `@haiku`, `@sonnet`, and `@opus`, and routes create/status/logs/retry/cancel to the deterministic CLI without embedding scheduler, repository, SSH, retry, or model-mapping logic in prompt prose. Structured CLI failures are preserved without silent retry, selector substitution, protocol fallback, credential inspection, or SSH bypass. Claude plugin manifest validation and semantic command tests pass. An unnamespaced alias remains platform/collision dependent as specified.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

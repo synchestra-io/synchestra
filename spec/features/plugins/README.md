@@ -1,6 +1,6 @@
 # Feature: Plugins
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/plugins?op=request-change) |
 **Status:** Deferred
 **Source Ideas:** —
 
@@ -62,4 +62,4 @@ Until then, prefer adding to [agent-skills](../agent-skills/README.md) for Synch
 - How are Spec Kit breaking changes (manifest 1.0 → 2.0) absorbed without breaking the three first-party extensions before this feature graduates? Pin-and-patch is workable short-term; a longer-term answer is owed before plugin count grows.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,6 +1,6 @@
 # Feature: User Authentication
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/user-authentication?op=request-change) |
 **Status:** Draft
 **Source Ideas:** —
 
@@ -297,4 +297,4 @@ The host exposes no `/login`, `/oauth/authorize`, IdP picker, or equivalent endp
 - Should the host expose a `/.well-known/synchestra-host` metadata endpoint advertising its `host_id`, configured issuers (URLs only, no secrets), and served projects, so clients can discover which IdPs are acceptable?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

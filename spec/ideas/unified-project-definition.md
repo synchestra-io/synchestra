@@ -94,4 +94,4 @@ Two timeboxed phases. **Phase 1 (≤2 weeks):** SpecScore schema enhancement lan
 - ~~**Whether state repos use `synchestra.yaml` or a distinct `synchestra-state.yaml`.**~~ **Resolved 2026-05-08:** state repos use a distinct `synchestra-state.yaml` filename. Provisional choice — may revisit if separate-repo / Hub-managed modes surface a stronger argument for filename unification. Tracked by the future `state-repo-config` Feature.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

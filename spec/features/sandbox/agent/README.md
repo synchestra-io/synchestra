@@ -1,6 +1,6 @@
 # Sandbox gRPC Protocol
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/agent?op=request-change) |
 ## Overview
 
 > **Related documents:** [agent.proto](agent.proto) (protobuf source for code generation), [http-api.md](../orchestrator/http-api.md) (REST API that proxies to these RPCs), [implementation-guide.md](implementation-guide.md) (Go server implementation), [outstanding-questions.md](../outstanding-questions.md) (open design questions).
@@ -518,4 +518,4 @@ If future changes require breaking changes:
 4. Should we support streaming from multiple log streams (stdout + stderr merged)? **Pros**: single connection for all output, simpler client code, preserves interleaving order. **Cons**: harder to separate stdout from stderr after merging, more complex server multiplexing, potential ordering ambiguity across streams.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

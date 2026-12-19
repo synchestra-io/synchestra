@@ -1,6 +1,6 @@
 # Feature: Stakeholder / Role
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/stakeholder/role?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -112,4 +112,4 @@ Not defined yet.
 - How should role resolution work when a feature is referenced by a cross-repo task — does resolution follow the spec repo's feature tree or the code repo's directory structure?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

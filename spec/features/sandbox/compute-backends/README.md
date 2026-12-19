@@ -1,6 +1,6 @@
 # Compute Backends
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/sandbox/compute-backends?op=request-change) |
 ## Overview
 
 Synchestra supports multiple compute backends for running sandbox containers. A project's configuration specifies which backend to use. The orchestrator delegates container lifecycle operations to the selected backend through a unified interface.
@@ -344,4 +344,4 @@ Adopting the `ComputeBackend` interface requires the following changes to existi
 5. Should cloud serverless workspace sync (to/from cloud storage) happen on every start/stop, or only on explicit save points?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

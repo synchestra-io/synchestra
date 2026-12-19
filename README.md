@@ -23,7 +23,7 @@ in [Synchestra Hub](https://hub.synchestra.io/add-project#state-repo=github.com/
 
 We build with our own tooling:
 
-- **[SpecScore](https://specscore.md)** — specify requirements as `SpecScore.md` artifacts
+- **[SpecScore](https://specscore.org)** — specify requirements as `SpecScore.md` artifacts
 - **[SpecStudio](https://specscore.studio)** — author & manage specs across their lifecycle
 - **[inGitDB](https://ingitdb.com)** — store structured data in Git where applicable
 - **[DALgo](https://dalgo.io)** — data access layer for Go
@@ -37,7 +37,7 @@ Synchestra is built on **[SpecScore](https://github.com/specscore/specscore)** �
 
 SpecScore defines the **spec format** (features, plans, architecture). Synchestra adds **orchestration** (tasks, agents, coordination, platform). You can use SpecScore specs standalone with any tool — Synchestra is optimized for them but never required.
 
-Learn more: [specscore.md](https://specscore.md) | [SpecScore on GitHub](https://github.com/specscore/specscore)
+Learn more: [specscore.org](https://specscore.org) | [SpecScore on GitHub](https://github.com/specscore/specscore)
 
 ## Why Synchestra Exists
 

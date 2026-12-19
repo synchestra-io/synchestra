@@ -1,6 +1,6 @@
 # Feature: UI / TUI
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/ui/tui?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -90,4 +90,4 @@ does not prescribe it.
 - Should the TUI be available to agents in headless mode, or is it strictly for human interactive use?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,6 +1,6 @@
 # Feature: Host-Hub Authentication
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=explore) | [Edit](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=edit) | [Ask question](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=ask) | [Request change](https://specscore.studio/app/github.com/synchestra-io/synchestra/spec/features/host-auth?op=request-change) |
 **Status:** Conceptual
 **Source Ideas:** —
 
@@ -211,4 +211,4 @@ Host-level authorization checks (is UID U permitted on host H?) are performed by
 5. Should this feature be merged with [user-authentication](../user-authentication/README.md) into a single `authentication` feature? Host-auth describes server-to-server (hub ↔ host) authentication; user-authentication describes end-user (browser / CLI → host) authentication via OIDC. They address different callers but share the same host, managers model, and ACL primitives. See draft merge proposal at [../user-authentication/proposals/merge-with-host-auth/](../user-authentication/proposals/merge-with-host-auth/README.md) for options and tradeoffs.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
